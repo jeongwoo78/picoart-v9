@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PicoArt v9 - AI 명화 스타일 변환</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .version-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            display: inline-block;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background: #fff9e6;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 토큰 섹션 */
+        .token-section {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .token-section input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        /* Step 섹션 */
+        .step-section {
+            margin-bottom: 40px;
+        }
+
+        .step-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        /* 사진 업로드 */
+        .upload-box {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9ff;
+        }
+
+        .upload-box:hover {
+            border-color: #764ba2;
+            background: #f0f0ff;
+        }
+
+        .upload-box.active {
+            border-color: #4caf50;
+            background: #f0fff4;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-info {
+            margin-top: 15px;
+            color: #4caf50;
+            font-weight: 500;
+        }
+
+        /* 카테고리 선택 */
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 24px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category-tab:hover {
+            background: #e0e0e0;
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* 명화 그리드 */
+        .artwork-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .artwork-card {
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .artwork-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .artwork-card.selected {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+        }
+
+        .artwork-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .artwork-name {
+            padding: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            color: #333;
+        }
+
+        /* 버튼 */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 로딩 */
+        .loading {
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 결과 */
+        .result-section {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .result-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .download-btn {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        }
+
+        .error {
+            background: #ff5252;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 PicoArt <span class="version-badge">v9</span></h1>
+        <p class="subtitle">AI 명화 스타일 변환 서비스 - 98개 명화 데이터베이스</p>
+
+        <div class="info-box">
+            <p><strong>🆕 v9 업데이트:</strong> 이제 98개의 큐레이션된 명화 중에서 선택할 수 있습니다! 미술 사조 또는 거장별로 탐색해보세요.</p>
+        </div>
+
+        <!-- Hugging Face Token -->
+        <div class="token-section">
+            <label for="hf-token">🔑 Hugging Face Token:</label>
+            <input type="text" id="hf-token" value="hf_WFeedtdI4eRewZzg1k1vCHnmXXVhEZuCU" placeholder="Hugging Face Token 입력">
+        </div>
+
+        <!-- Step 1: 사진 업로드 -->
+        <div class="step-section">
+            <div class="step-title">📸 Step 1. 사진 업로드</div>
+            <div class="upload-box" id="photo-box" onclick="document.getElementById('photo-input').click()">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">클릭하여 변환할 사진을 선택하세요</div>
+                <div class="file-info" id="photo-info"></div>
+            </div>
+            <input type="file" id="photo-input" accept="image/*">
+        </div>
+
+        <!-- Step 2: 명화 선택 -->
+        <div class="step-section">
+            <div class="step-title">🖼️ Step 2. 명화 선택 (98개 중)</div>
+            
+            <!-- 카테고리 탭 -->
+            <div class="category-tabs">
+                <div class="category-tab active" data-type="movements" data-category="all">
+                    🎨 전체 사조
+                </div>
+                <div class="category-tab" data-type="masters" data-category="all">
+                    👨‍🎨 전체 거장
+                </div>
+            </div>
+
+            <!-- 서브 카테고리 -->
+            <div id="subcategory-tabs" class="category-tabs" style="margin-top: 10px;">
+                <!-- 동적으로 생성됨 -->
+            </div>
+
+            <!-- 명화 그리드 -->
+            <div id="artwork-grid" class="artwork-grid">
+                <!-- 동적으로 생성됨 -->
+            </div>
+        </div>
+
+        <!-- 변환 버튼 -->
+        <button id="convert-btn" disabled onclick="startConversion()">
+            🚀 AI 스타일 변환 시작
+        </button>
+
+        <!-- 로딩 -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>AI가 명화 스타일을 적용하는 중... (30-60초 소요)</p>
+        </div>
+
+        <!-- 에러 메시지 -->
+        <div class="error" id="error"></div>
+
+        <!-- 결과 -->
+        <div class="result-section" id="result">
+            <h3>✨ 변환 결과</h3>
+            <img id="result-image" class="result-image" alt="변환 결과">
+            <button class="download-btn" onclick="downloadImage()">
+                💾 이미지 다운로드
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let artworkDatabase = null;
+        let photoFile = null;
+        let selectedArtwork = null;
+        let resultImageUrl = null;
+        let currentType = 'movements';
+        let currentCategory = 'all';
+
+        // 데이터베이스 로드
+        async function loadArtworkDatabase() {
+            try {
+                const response = await fetch('artwork-database.json');
+                artworkDatabase = await response.json();
+                console.log('명화 데이터베이스 로드 완료:', artworkDatabase);
+                renderArtworks();
+            } catch (error) {
+                console.error('데이터베이스 로드 실패:', error);
+                showError('명화 데이터베이스를 불러오지 못했습니다.');
+            }
+        }
+
+        // 사진 업로드
+        document.getElementById('photo-input').addEventListener('change', function(e) {
+            photoFile = e.target.files[0];
+            if (photoFile) {
+                document.getElementById('photo-box').classList.add('active');
+                document.getElementById('photo-info').textContent = 
+                    `✅ ${photoFile.name} (${(photoFile.size / 1024 / 1024).toFixed(2)}MB)`;
+                checkReadyToConvert();
+            }
+        });
+
+        // 카테고리 탭 클릭
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 활성화 상태 변경
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                currentType = this.dataset.type;
+                currentCategory = this.dataset.category;
+                
+                renderSubcategories();
+                renderArtworks();
+            });
+        });
+
+        // 서브카테고리 렌더링
+        function renderSubcategories() {
+            const subcategoryTabs = document.getElementById('subcategory-tabs');
+            subcategoryTabs.innerHTML = '';
+
+            if (!artworkDatabase) return;
+
+            const categories = artworkDatabase.categories[currentType];
+            
+            // "전체" 탭
+            const allTab = document.createElement('div');
+            allTab.className = 'category-tab active';
+            allTab.textContent = '전체';
+            allTab.dataset.subcategory = 'all';
+            allTab.addEventListener('click', function() {
+                document.querySelectorAll('#subcategory-tabs .category-tab').forEach(t => 
+                    t.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = 'all';
+                renderArtworks();
+            });
+            subcategoryTabs.appendChild(allTab);
+
+            // 각 카테고리 탭
+            categories.forEach(cat => {
+                const tab = document.createElement('div');
+                tab.className = 'category-tab';
+                tab.textContent = cat.name;
+                tab.dataset.subcategory = cat.id;
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('#subcategory-tabs .category-tab').forEach(t => 
+                        t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = cat.id;
+                    renderArtworks();
+                });
+                subcategoryTabs.appendChild(tab);
+            });
+        }
+
+        // 명화 렌더링
+        function renderArtworks() {
+            const grid = document.getElementById('artwork-grid');
+            grid.innerHTML = '';
+
+            if (!artworkDatabase) return;
+
+            const categories = artworkDatabase.categories[currentType];
+            let artworksToShow = [];
+
+            if (currentCategory === 'all') {
+                // 전체 표시
+                categories.forEach(cat => {
+                    artworksToShow = artworksToShow.concat(cat.artworks);
+                });
+            } else {
+                // 특정 카테고리만
+                const category = categories.find(c => c.id === currentCategory);
+                if (category) {
+                    artworksToShow = category.artworks;
+                }
+            }
+
+            // 명화 카드 생성
+            artworksToShow.forEach(artwork => {
+                const card = document.createElement('div');
+                card.className = 'artwork-card';
+                card.dataset.artworkId = artwork.id;
+                
+                // 실제 명화 이미지 사용
+                card.innerHTML = `
+                    <img src="/artworks/${artwork.file}" 
+                         alt="${artwork.name}"
+                         onerror="this.src='https://via.placeholder.com/150?text=${encodeURIComponent(artwork.name)}'">
+                    <div class="artwork-name">${artwork.name}</div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    // 이전 선택 제거
+                    document.querySelectorAll('.artwork-card').forEach(c => 
+                        c.classList.remove('selected'));
+                    
+                    // 현재 선택
+                    this.classList.add('selected');
+                    selectedArtwork = artwork;
+                    
+                    checkReadyToConvert();
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // 변환 준비 체크
+        function checkReadyToConvert() {
+            const token = document.getElementById('hf-token').value.trim();
+            if (photoFile && selectedArtwork && token) {
+                document.getElementById('convert-btn').disabled = false;
+            }
+        }
+
+        // 파일을 Base64로 변환
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 선택한 명화를 Base64로 변환
+        async function getSelectedArtworkAsBase64() {
+            const imageUrl = `/artworks/${selectedArtwork.file}`;
+            
+            const response = await fetch(imageUrl);
+            if (!response.ok) {
+                throw new Error(`명화 이미지를 불러올 수 없습니다: ${response.status}`);
+            }
+            
+            const blob = await response.blob();
+            
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // 변환 시작
+        async function startConversion() {
+            const token = document.getElementById('hf-token').value.trim();
+            
+            if (!token) {
+                showError('Hugging Face Token을 입력해주세요.');
+                return;
+            }
+
+            if (!photoFile) {
+                showError('사진을 업로드해주세요.');
+                return;
+            }
+
+            if (!selectedArtwork) {
+                showError('명화를 선택해주세요.');
+                return;
+            }
+
+            // UI 업데이트
+            document.getElementById('convert-btn').disabled = true;
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
+
+            try {
+                console.log('🎨 변환 시작:', {
+                    photo: photoFile.name,
+                    artwork: selectedArtwork.name,
+                    file: selectedArtwork.file
+                });
+                
+                // 1. 사진을 Base64로 변환
+                console.log('📸 사진 변환 중...');
+                const photoBase64 = await fileToBase64(photoFile);
+                
+                // 2. 선택한 명화를 Base64로 변환
+                console.log('🖼️ 명화 이미지 로딩 중...');
+                const styleBase64 = await getSelectedArtworkAsBase64();
+                
+                // 3. API 호출
+                console.log('🚀 API 호출 중...');
+                const response = await fetch('/api/nst', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        token: token,
+                        photoBase64: photoBase64,
+                        styleBase64: styleBase64
+                    })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || `API 오류: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                // 4. 결과 표시
+                console.log('✅ 변환 완료!');
+                resultImageUrl = result.imageUrl;
+                document.getElementById('result-image').src = resultImageUrl;
+                document.getElementById('result').style.display = 'block';
+                
+            } catch (error) {
+                console.error('❌ 변환 실패:', error);
+                showError(`변환 실패: ${error.message}`);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('convert-btn').disabled = false;
+            }
+        }
+
+        // 이미지 다운로드
+        function downloadImage() {
+            if (!resultImageUrl) return;
+            
+            const a = document.createElement('a');
+            a.href = resultImageUrl;
+            a.download = `picoart-v9-${Date.now()}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // 에러 표시
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        // 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            loadArtworkDatabase();
+            renderSubcategories();
+        });
+    </script>
+</body>
+</html>

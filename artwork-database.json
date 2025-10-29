@@ -1,0 +1,615 @@
+{
+  "categories": {
+    "movements": [
+      {
+        "id": "greek-roman",
+        "name": "그리스-로마",
+        "name_en": "Greek & Roman",
+        "description": "고대 그리스와 로마의 조각 예술",
+        "artworks": [
+          {
+            "id": "greek_01",
+            "name": "아우구스투스 조각상",
+            "file": "01_Greek_Roman/greek_01_augustus_prima_porta.jpg.jpg"
+          },
+          {
+            "id": "greek_02",
+            "name": "벨베데레의 아폴론",
+            "file": "01_Greek_Roman/greek_02_apollo_belvedere.jpg.jpg"
+          },
+          {
+            "id": "greek_03",
+            "name": "페리클레스 흉상",
+            "file": "01_Greek_Roman/greek_03_pericles_bust.jpg.jpg"
+          },
+          {
+            "id": "greek_04",
+            "name": "밀로의 비너스",
+            "file": "01_Greek_Roman/greek_04_venus_de_milo.jpg.jpg"
+          },
+          {
+            "id": "greek_05",
+            "name": "라오콘 군상",
+            "file": "01_Greek_Roman/greek_05_laocoon_group.jpg.webp"
+          },
+          {
+            "id": "greek_06",
+            "name": "창을 든 사람",
+            "file": "01_Greek_Roman/greek_06_doryphoros.jpg.jpg"
+          },
+          {
+            "id": "greek_07",
+            "name": "원반 던지는 사람",
+            "file": "01_Greek_Roman/greek_07_discus_thrower.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "byzantine-islamic",
+        "name": "비잔틴-이슬람",
+        "name_en": "Byzantine & Islamic",
+        "description": "비잔틴과 이슬람 예술의 화려한 패턴",
+        "artworks": [
+          {
+            "id": "byzantine_01",
+            "name": "전능하신 그리스도",
+            "file": "02_Byzantine_Islamic/byzantine_01_christ_pantocrator.jpg.webp"
+          },
+          {
+            "id": "byzantine_02",
+            "name": "유스티니아누스 모자이크",
+            "file": "02_Byzantine_Islamic/byzantine_02_justinian_mosaic.jpg.jpg"
+          },
+          {
+            "id": "byzantine_03",
+            "name": "테오도라 모자이크",
+            "file": "02_Byzantine_Islamic/byzantine_03_theodora_mosaic.jpg.webp"
+          },
+          {
+            "id": "byzantine_04",
+            "name": "시나이의 성모자",
+            "file": "02_Byzantine_Islamic/byzantine_04_virgin_child_sinai.jpg.jpg"
+          },
+          {
+            "id": "byzantine_05",
+            "name": "알함브라 문양",
+            "file": "02_Byzantine_Islamic/byzantine_05_alhambra_pattern.jpg.jpg"
+          },
+          {
+            "id": "byzantine_06",
+            "name": "이스파한 타일",
+            "file": "02_Byzantine_Islamic/byzantine_06_isfahan_tilework.jpg.jpg"
+          },
+          {
+            "id": "byzantine_07",
+            "name": "바위의 돔",
+            "file": "02_Byzantine_Islamic/byzantine_07_dome_of_rock.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "renaissance",
+        "name": "르네상스",
+        "name_en": "Renaissance",
+        "description": "인간 중심의 사실적 표현",
+        "artworks": [
+          {
+            "id": "renaissance_01",
+            "name": "모나리자",
+            "file": "03_Renaissance/renaissance_01_mona_lisa.jpg.webp"
+          },
+          {
+            "id": "renaissance_02",
+            "name": "라파엘로 자화상",
+            "file": "03_Renaissance/renaissance_02_raphael_self_portrait.jpg.webp"
+          },
+          {
+            "id": "renaissance_03",
+            "name": "비너스의 탄생 - 얼굴",
+            "file": "03_Renaissance/renaissance_03_venus_birth_face.jpg.jpg"
+          },
+          {
+            "id": "renaissance_04",
+            "name": "미켈란젤로의 다비드",
+            "file": "03_Renaissance/renaissance_04_david_michelangelo.jpg.jpg"
+          },
+          {
+            "id": "renaissance_05",
+            "name": "비트루비우스적 인간",
+            "file": "03_Renaissance/renaissance_05_vitruvian_man.jpg.webp"
+          },
+          {
+            "id": "renaissance_06",
+            "name": "아테네 학당 세부",
+            "file": "03_Renaissance/renaissance_06_school_athens_detail.jpg.jpg"
+          },
+          {
+            "id": "renaissance_07",
+            "name": "흰 담비를 안은 여인",
+            "file": "03_Renaissance/renaissance_07_lady_ermine.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "baroque",
+        "name": "바로크",
+        "name_en": "Baroque",
+        "description": "극적인 명암과 역동성",
+        "artworks": [
+          {
+            "id": "baroque_01",
+            "name": "카라바조의 바쿠스",
+            "file": "04_Baroque/baroque_01_caravaggio_bacchus.jpg.jpg"
+          },
+          {
+            "id": "baroque_02",
+            "name": "렘브란트 자화상",
+            "file": "04_Baroque/baroque_02_rembrandt_self_portrait.jpg.jpg"
+          },
+          {
+            "id": "baroque_03",
+            "name": "홀로페르네스의 목을 베는 유디트",
+            "file": "04_Baroque/baroque_03_judith_holofernes.jpg.jpg"
+          },
+          {
+            "id": "baroque_04",
+            "name": "베르니니의 다비드",
+            "file": "04_Baroque/baroque_04_bernini_david.jpg.webp"
+          },
+          {
+            "id": "baroque_05",
+            "name": "루벤스의 마리 드 메디치",
+            "file": "04_Baroque/baroque_05_rubens_marie_medici.jpg.webp"
+          },
+          {
+            "id": "baroque_06",
+            "name": "진주 귀걸이를 한 소녀",
+            "file": "04_Baroque/baroque_06_girl_pearl_earring.jpg.webp"
+          },
+          {
+            "id": "baroque_07",
+            "name": "시녀들 세부",
+            "file": "04_Baroque/baroque_07_las_meninas_detail.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "rococo",
+        "name": "로코코",
+        "name_en": "Rococo",
+        "description": "우아하고 장식적인 귀족 취향",
+        "artworks": [
+          {
+            "id": "rococo_01",
+            "name": "그네",
+            "file": "05_Rococo/rococo_01_fragonard_swing.jpg.jpg"
+          },
+          {
+            "id": "rococo_02",
+            "name": "키테라 섬으로의 출항",
+            "file": "05_Rococo/rococo_02_watteau_cythera.jpg.jpg"
+          },
+          {
+            "id": "rococo_03",
+            "name": "퐁파두르 부인 초상",
+            "file": "05_Rococo/rococo_03_pompadour_portrait.jpg.jpg"
+          },
+          {
+            "id": "rococo_04",
+            "name": "비눗방울",
+            "file": "05_Rococo/rococo_04_chardin_soap_bubbles.jpg.jpg"
+          },
+          {
+            "id": "rococo_05",
+            "name": "소녀의 머리",
+            "file": "05_Rococo/rococo_05_greuze_girl_head.jpg.png"
+          },
+          {
+            "id": "rococo_06",
+            "name": "부셰의 비너스",
+            "file": "05_Rococo/rococo_06_boucher_venus.jpg.jpg"
+          },
+          {
+            "id": "rococo_07",
+            "name": "질",
+            "file": "05_Rococo/rococo_07_watteau_gilles.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "romanticism",
+        "name": "낭만주의",
+        "name_en": "Romanticism",
+        "description": "감정과 상상력의 표현",
+        "artworks": [
+          {
+            "id": "romantic_01",
+            "name": "romantic_01_liberty_leading",
+            "file": "06_Romanticism/romantic_01_liberty_leading.jpg.webp"
+          },
+          {
+            "id": "romantic_02",
+            "name": "romantic_02_medusa_raft",
+            "file": "06_Romanticism/romantic_02_medusa_raft.jpg.jpg"
+          },
+          {
+            "id": "romantic_03",
+            "name": "romantic_03_wanderer_sea_fog",
+            "file": "06_Romanticism/romantic_03_wanderer_sea_fog.jpg.jpeg"
+          },
+          {
+            "id": "romantic_04",
+            "name": "romantic_04_chopin_portrait",
+            "file": "06_Romanticism/romantic_04_chopin_portrait.jpg.webp"
+          },
+          {
+            "id": "romantic_05",
+            "name": "romantic_05_madame_riviere",
+            "file": "06_Romanticism/romantic_05_madame_riviere.jpg.jpg"
+          },
+          {
+            "id": "romantic_06",
+            "name": "romantic_06_death_sardanapalus",
+            "file": "06_Romanticism/romantic_06_death_sardanapalus.jpg.jpg"
+          },
+          {
+            "id": "romantic_07",
+            "name": "romantic_07_caspar_david_self",
+            "file": "06_Romanticism/romantic_07_caspar_david_self.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "impressionism",
+        "name": "인상주의",
+        "name_en": "Impressionism",
+        "description": "빛과 순간의 포착",
+        "artworks": [
+          {
+            "id": "impressionist_01",
+            "name": "물랭 드 라 갈레트의 무도회",
+            "file": "07_Impressionism/impressionist_01_moulin_galette.jpg.jpg"
+          },
+          {
+            "id": "impressionist_02",
+            "name": "인상, 해돋이",
+            "file": "07_Impressionism/impressionist_02_impression_sunrise.jpg.jpg"
+          },
+          {
+            "id": "impressionist_03",
+            "name": "마네의 올랭피아",
+            "file": "07_Impressionism/impressionist_03_olympia_manet.jpg.jpg"
+          },
+          {
+            "id": "impressionist_04",
+            "name": "발레 수업",
+            "file": "07_Impressionism/impressionist_04_ballet_class.jpg.jpg"
+          },
+          {
+            "id": "impressionist_05",
+            "name": "비오는 파리 거리",
+            "file": "07_Impressionism/impressionist_05_paris_rainy_day.jpg.jpg"
+          },
+          {
+            "id": "impressionist_06",
+            "name": "뱃놀이 파티의 점심",
+            "file": "07_Impressionism/impressionist_06_luncheon_boating.jpg.jpg"
+          },
+          {
+            "id": "impressionist_07",
+            "name": "양산을 든 여인",
+            "file": "07_Impressionism/impressionist_07_woman_parasol.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "fauvism",
+        "name": "포비즘",
+        "name_en": "Fauvism",
+        "description": "강렬한 원색의 대담한 사용",
+        "artworks": [
+          {
+            "id": "fauvism_01",
+            "name": "데랭의 런던 다리",
+            "file": "08_Fauvism/fauvism_01_derain_london_bridge.jpg.jpg"
+          },
+          {
+            "id": "fauvism_02",
+            "name": "젊은 남자 초상",
+            "file": "08_Fauvism/fauvism_02_derain_portrait_young_man.jpg.webp"
+          },
+          {
+            "id": "fauvism_03",
+            "name": "샤투의 센 강",
+            "file": "08_Fauvism/fauvism_03_The River Seine at Chatou.jpg.jpg"
+          },
+          {
+            "id": "fauvism_04",
+            "name": "파이프를 문 초상",
+            "file": "08_Fauvism/fauvism_04_vlaminck_portrait_pipe.jpg.jpg"
+          },
+          {
+            "id": "fauvism_05",
+            "name": "에스타크의 풍경",
+            "file": "08_Fauvism/fauvism_05_braque_landscape_estaque.jpg.jpg"
+          },
+          {
+            "id": "fauvism_06",
+            "name": "녹색 줄무늬",
+            "file": "08_Fauvism/fauvism_06_matisse_green_line.jpg.jpeg"
+          },
+          {
+            "id": "fauvism_07",
+            "name": "깃발로 장식된 거리",
+            "file": "08_Fauvism/fauvism_07_dufy_street_flags.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "expressionism",
+        "name": "표현주의",
+        "name_en": "Expressionism",
+        "description": "내면의 감정을 강렬하게 표현",
+        "artworks": [
+          {
+            "id": "expressionist_01",
+            "name": "expressionist_01_kirchner_street_berlin",
+            "file": "09_Expressionism/expressionist_01_kirchner_street_berlin.jpg.jpg"
+          },
+          {
+            "id": "expressionist_02",
+            "name": "expressionist_02_kirchner_self_portrait",
+            "file": "09_Expressionism/expressionist_02_kirchner_self_portrait.jpg.jpg"
+          },
+          {
+            "id": "expressionist_03",
+            "name": "expressionist_03_schiele_self_portrait",
+            "file": "09_Expressionism/expressionist_03_schiele_self_portrait.jpg.jpg"
+          },
+          {
+            "id": "expressionist_04",
+            "name": "expressionist_04_schiele_embrace",
+            "file": "09_Expressionism/expressionist_04_schiele_embrace.jpg.jpg"
+          },
+          {
+            "id": "expressionist_05",
+            "name": "expressionist_05_nolde_masks",
+            "file": "09_Expressionism/expressionist_05_nolde_masks.jpg.webp"
+          },
+          {
+            "id": "expressionist_06",
+            "name": "expressionist_06_munch_scream",
+            "file": "09_Expressionism/expressionist_06_munch_scream.jpg.jpg"
+          },
+          {
+            "id": "expressionist_07",
+            "name": "expressionist_07_kokoschka_portrait",
+            "file": "09_Expressionism/expressionist_07_kokoschka_portrait.jpg.webp"
+          }
+        ]
+      }
+    ],
+    "masters": [
+      {
+        "id": "klimt",
+        "name": "구스타프 클림트",
+        "name_en": "Gustav Klimt",
+        "years": "1862-1918",
+        "description": "황금빛 장식과 에로틱한 상징주의",
+        "artworks": [
+          {
+            "id": "klimt_01",
+            "name": "키스",
+            "file": "10_Masters/klimt_01_kiss_full.jpg.jpg"
+          },
+          {
+            "id": "klimt_02",
+            "name": "아델레 블로흐바우어의 초상",
+            "file": "10_Masters/klimt_02_portrait_adele_bloch.jpg.jpg"
+          },
+          {
+            "id": "klimt_03",
+            "name": "유디트와 홀로페르네스",
+            "file": "10_Masters/klimt_03_judith_holofernes.jpg.jpg"
+          },
+          {
+            "id": "klimt_04",
+            "name": "생명의 나무",
+            "file": "10_Masters/klimt_04_tree_of_life.jpg.jpg"
+          },
+          {
+            "id": "klimt_05",
+            "name": "물뱀",
+            "file": "10_Masters/klimt_05_water_serpents.jpg.jpeg"
+          },
+          {
+            "id": "klimt_06",
+            "name": "죽음과 삶",
+            "file": "10_Masters/klimt_06_death_and_life.jpg.jpg"
+          },
+          {
+            "id": "klimt_07",
+            "name": "성취",
+            "file": "10_Masters/klimt_07_fulfillment.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "matisse",
+        "name": "앙리 마티스",
+        "name_en": "Henri Matisse",
+        "years": "1869-1954",
+        "description": "순수한 색채의 조화와 단순화",
+        "artworks": [
+          {
+            "id": "matisse_01",
+            "name": "춤",
+            "file": "10_Masters/matisse_01_dance.jpg.jpg"
+          },
+          {
+            "id": "matisse_02",
+            "name": "모자를 쓴 여인",
+            "file": "10_Masters/matisse_02_woman_with_hat.jpg.jpg"
+          },
+          {
+            "id": "matisse_03",
+            "name": "금붕어",
+            "file": "10_Masters/matisse_03_goldfish.jpg.jpg"
+          },
+          {
+            "id": "matisse_04",
+            "name": "푸른 누드",
+            "file": "10_Masters/matisse_04_blue_nude.jpg.jpg"
+          },
+          {
+            "id": "matisse_05",
+            "name": "붉은 조화",
+            "file": "10_Masters/matisse_05_dessert_harmony_red.jpg.jpg"
+          },
+          {
+            "id": "matisse_06",
+            "name": "음악",
+            "file": "10_Masters/matisse_06_music.jpg.jpg"
+          },
+          {
+            "id": "matisse_07",
+            "name": "붉은 스튜디오",
+            "file": "10_Masters/matisse_07_red_studio.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "munch",
+        "name": "에드바르 뭉크",
+        "name_en": "Edvard Munch",
+        "years": "1863-1944",
+        "description": "불안과 고독의 심리적 표현",
+        "artworks": [
+          {
+            "id": "munch_01",
+            "name": "마돈나",
+            "file": "10_Masters/munch_01_madonna.jpg.jpg"
+          },
+          {
+            "id": "munch_02",
+            "name": "담배를 든 자화상",
+            "file": "10_Masters/munch_02_self_portrait_cigarette.jpg.jpg"
+          },
+          {
+            "id": "munch_03",
+            "name": "불안",
+            "file": "10_Masters/munch_03_anxiety.jpg.jpg"
+          },
+          {
+            "id": "munch_04",
+            "name": "뱀파이어",
+            "file": "10_Masters/munch_04_vampire.jpg.jpg"
+          },
+          {
+            "id": "munch_05",
+            "name": "다리 위의 소녀들",
+            "file": "10_Masters/munch_05_girls_on_bridge.jpg.jpg"
+          },
+          {
+            "id": "munch_06",
+            "name": "병실의 죽음",
+            "file": "10_Masters/munch_06_death_sickroom.jpg.jpg"
+          },
+          {
+            "id": "munch_07",
+            "name": "태양",
+            "file": "10_Masters/munch_07_sun.jpg.png"
+          }
+        ]
+      },
+      {
+        "id": "picasso",
+        "name": "파블로 피카소",
+        "name_en": "Pablo Picasso",
+        "years": "1881-1973",
+        "description": "큐비즘의 창시자, 다양한 화풍 실험",
+        "artworks": [
+          {
+            "id": "picasso_01",
+            "name": "파이프를 든 소년",
+            "file": "10_Masters/picasso_01_Boy with a Pipe.jpg"
+          },
+          {
+            "id": "picasso_02",
+            "name": "아비뇽의 처녀들",
+            "file": "10_Masters/picasso_02_avignon_demoiselles.jpg.jpg"
+          },
+          {
+            "id": "picasso_03",
+            "name": "앞머리를 한 여인",
+            "file": "10_Masters/picasso_03_Woman_with_Bangs.jpg"
+          },
+          {
+            "id": "picasso_04",
+            "name": "우는 여인",
+            "file": "10_Masters/picasso_04_weeping_woman.jpg.jpg"
+          },
+          {
+            "id": "picasso_05",
+            "name": "늙은 기타리스트",
+            "file": "10_Masters/picasso_05_old_guitarist.jpg.jpg"
+          },
+          {
+            "id": "picasso_06",
+            "name": "세 음악가",
+            "file": "10_Masters/picasso_06_three_musicians.jpg.jpg"
+          },
+          {
+            "id": "picasso_07",
+            "name": "거울 앞의 소녀",
+            "file": "10_Masters/picasso_07_girl_before_mirror.jpg.jpg"
+          }
+        ]
+      },
+      {
+        "id": "vangogh",
+        "name": "빈센트 반 고흐",
+        "name_en": "Vincent van Gogh",
+        "years": "1853-1890",
+        "description": "소용돌이치는 붓터치와 강렬한 색채",
+        "artworks": [
+          {
+            "id": "vangogh_01",
+            "name": "별이 빛나는 밤",
+            "file": "10_Masters/vangogh_01_starry_night.jpg.jpg"
+          },
+          {
+            "id": "vangogh_02",
+            "name": "해바라기",
+            "file": "10_Masters/vangogh_02_sunflowers.jpg.jpg"
+          },
+          {
+            "id": "vangogh_03",
+            "name": "붕대를 감은 자화상",
+            "file": "10_Masters/vangogh_03_self_portrait_bandage.jpg.jpg"
+          },
+          {
+            "id": "vangogh_04",
+            "name": "아를의 침실",
+            "file": "10_Masters/vangogh_04_bedroom_arles.jpg.jpg"
+          },
+          {
+            "id": "vangogh_05",
+            "name": "밤의 카페 테라스",
+            "file": "10_Masters/vangogh_05_cafe_terrace_night.jpg.JPG"
+          },
+          {
+            "id": "vangogh_06",
+            "name": "붓꽃",
+            "file": "10_Masters/vangogh_06_irises.jpg.jpg"
+          },
+          {
+            "id": "vangogh_07",
+            "name": "사이프러스가 있는 밀밭",
+            "file": "10_Masters/vangogh_07_wheat_field_cypresses.jpg.jpg"
+          }
+        ]
+      }
+    ]
+  }
+}

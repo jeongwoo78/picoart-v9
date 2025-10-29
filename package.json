@@ -1,0 +1,23 @@
+{
+  "name": "picoart-v9",
+  "version": "9.0.0",
+  "description": "PicoArt v9 - AI Neural Style Transfer with 98 Curated Artworks Database",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build needed'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "neural-style-transfer",
+    "ai",
+    "art",
+    "huggingface",
+    "artwork-database"
+  ],
+  "author": "정우",
+  "license": "MIT",
+  "dependencies": {
+    "form-data": "^4.0.0"
+  }
+}
